@@ -1,6 +1,6 @@
 using DG.Tweening;
 using NaughtyAttributes;
-using System.Drawing;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,26 +10,30 @@ public abstract class Unlockable : MonoBehaviour
     [SerializeField] protected InteractionHitbox _interactableHitbox;
     [SerializeField] private Interactable _interactable;
     [Space]
-    [SerializeField] protected Canvas _promptUnlock;
+    [SerializeField] private Canvas _promptUnlock;
     [Space]
     [SerializeField] private UnityEvent OnUnlockUE = new();
 
     protected bool _locked = true;
-    protected virtual string GizmoIconName => "RedInteractionIcon.png";
+    protected string GizmoIconName => "RedInteractionIcon.png";
     private Tween _promptFadeTween;
     private CanvasGroup _promptUnlockGroup;
 
+    public InteractionHitbox UnlockableHitbox => _unlockableHitbox;
+    public InteractionHitbox InteractableHitbox => _interactableHitbox;
 
-    [Button]
-    protected virtual void Unlock()
-    {
-        OnUnlockUE?.Invoke();
-        _interactable.SetupOutline();
-    }
+    protected virtual void SetupUnlockedVisuals() { }
 
-    private void Awake()
+    protected virtual void SetupLockedVisuals() { }
+
+    // === Unity methods
+
+    protected virtual void Awake()
     {
-        AssignMethodsToEvents();
+        _unlockableHitbox.OnPointed += ShowPrompt;
+        _unlockableHitbox.OnUnpointed += HidePrompt;
+        _unlockableHitbox.OnInteract += SwapUnlockedState;
+
         _promptUnlock.enabled = true;
         _promptUnlockGroup = _promptUnlock.GetComponent<CanvasGroup>();
     }
@@ -39,8 +43,40 @@ public abstract class Unlockable : MonoBehaviour
         _interactable.SetupOutline(UIColors.Instance.UnlockableOutline);
     }
 
+    // === Swapping state
+
+    [Button]
+    private void SwapUnlockedState()
+    {
+        if (_locked)
+        {
+            SetupUnlocked();
+        }
+    }
+
+    private void SetupUnlocked()
+    {
+        OnUnlockUE?.Invoke();
+        _interactable.SetupOutline();
+        _locked = false;
+        HidePrompt();
+        SetupUnlockedVisuals();
+        StartCoroutine(UpdateInteractableHitboxDelayed());
+    }
+
+    protected IEnumerator UpdateInteractableHitboxDelayed()
+    {
+        yield return new WaitForSeconds(0.25f);
+        _interactableHitbox.gameObject.SetActive(!_locked);
+        _unlockableHitbox.gameObject.SetActive(_locked);
+    }
+
+    // === Prompts
+
     protected void ShowPrompt()
     {
+        if (!_locked) return;
+
         _interactable.Outline.enabled = true;
 
         _promptFadeTween?.Kill();
@@ -53,19 +89,6 @@ public abstract class Unlockable : MonoBehaviour
 
         _promptFadeTween?.Kill();
         _promptFadeTween = _promptUnlockGroup.DOFade(0.0f, 0.2f);
-    }
-
-    protected void AssignMethodsToEvents()
-    {
-        _unlockableHitbox.OnPointed += ShowPrompt;
-        _unlockableHitbox.OnUnpointed += HidePrompt;
-        _unlockableHitbox.OnInteract += Unlock;
-    }
-
-    protected void UpdateHitboxes()
-    {
-        _interactableHitbox.gameObject.SetActive(!_locked);
-        _unlockableHitbox.gameObject.SetActive(_locked);
     }
 
 #if UNITY_EDITOR

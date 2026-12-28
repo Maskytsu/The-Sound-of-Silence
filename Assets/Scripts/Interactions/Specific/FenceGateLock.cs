@@ -1,29 +1,25 @@
-using System.Collections;
 using UnityEngine;
 
 public class FenceGateLock : Unlockable
 {
-    public InteractionHitbox UnlockableHitbox => _unlockableHitbox;
-    public InteractionHitbox InteractableHitbox => _interactableHitbox;
-
     [Space]
     [SerializeField] private Transform _lockTransform;
 
-    protected override void Unlock()
+    private float _baseLockPosition;
+
+    protected override void Awake()
     {
-        base.Unlock();
-        if (_locked)
-        {
-            _locked = false;
-            HidePrompt();
-            _lockTransform.localPosition = new Vector3(2.325f, _lockTransform.localPosition.y, _lockTransform.localPosition.z);
-            StartCoroutine(SwapHitboxesDelayed());
-        }
+        base.Awake();
+        _baseLockPosition = _lockTransform.localPosition.x;
     }
 
-    private IEnumerator SwapHitboxesDelayed()
+    protected override void SetupUnlockedVisuals()
     {
-        yield return new WaitForSeconds(0.25f);
-        UpdateHitboxes();
+        _lockTransform.localPosition = new Vector3(2.325f, _lockTransform.localPosition.y, _lockTransform.localPosition.z);
+    }
+
+    protected override void SetupLockedVisuals()
+    {
+        _lockTransform.localPosition = new Vector3(_baseLockPosition, _lockTransform.localPosition.y, _lockTransform.localPosition.z);
     }
 }

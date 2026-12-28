@@ -1,4 +1,3 @@
-using FMOD.Studio;
 using NaughtyAttributes;
 using System;
 using System.Collections;
@@ -14,6 +13,8 @@ public class TeleportingRandomMonsterState : MonsterState
     [SerializeField] private Color _teleportingLightColor;
     [HorizontalLine, Header("Next states")]
     [SerializeField] private PatrolingPointMonsterState _patrolingPointState;
+    [SerializeField] private WalkingRandomMonsterState _walkingState;
+    [SerializeField, Range(0f, 1f)] private float _patrolingChance = 0.7f;
 
     private OccludedAudioEmitter _castingSound;
     private Material _savedEyeMaterial;
@@ -33,9 +34,7 @@ public class TeleportingRandomMonsterState : MonsterState
         else StartCoroutine(TeleportAnimated());
     }
 
-    public override void StateUpdate()
-    {
-    }
+    public override void StateUpdate() { }
 
     public override void ExitState()
     {
@@ -53,7 +52,7 @@ public class TeleportingRandomMonsterState : MonsterState
         MonsterTransform.position = TeleportDestination();
         SaveAndSwapMonsterLook();
         LoadMonsterLook();
-        _stateMachine.ChangeState(_patrolingPointState);
+        SelectNextState();
         OnTpDestinationReached?.Invoke();
     }
 
@@ -71,8 +70,17 @@ public class TeleportingRandomMonsterState : MonsterState
         yield return new WaitForSeconds(1.5f);
 
         LoadMonsterLook();
+        SelectNextState();
+    }
 
-        _stateMachine.ChangeState(_patrolingPointState);
+    private void SelectNextState()
+    {
+        if (MathUtils.RandomChance(_patrolingChance))
+        {
+            _stateMachine.ChangeState(_patrolingPointState);
+            return;
+        }
+        _stateMachine.ChangeState(_walkingState);
     }
 
     protected virtual Vector3 TeleportDestination()

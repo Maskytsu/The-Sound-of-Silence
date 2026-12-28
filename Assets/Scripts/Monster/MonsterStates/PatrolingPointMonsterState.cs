@@ -8,8 +8,11 @@ public class PatrolingPointMonsterState : MonsterState
     [SerializeField] private WalkingRandomMonsterState _walkingState;
     [SerializeField] private TeleportingRandomMonsterState _teleportingState;
     [SerializeField] private ChasingPlayerMonsterState _chasingPlayerState;
+    [Tooltip("Cannot teleport twice in a row!")]
+    [SerializeField, Range(0f, 1f)] private float _teleportChance = 0.6f;
 
     private float _currentRotationAngle;
+    private bool _teleportedLastTime;
 
     //---------------------------------------------------------------------------------------------------
     #region Implementing abstract methods
@@ -50,10 +53,14 @@ public class PatrolingPointMonsterState : MonsterState
 
     private void ChangeToWalkOrTeleportRandomized()
     {
-        //chance 1/4 for random to be 0
-        int random = Random.Range(0, 4);
+        if (_teleportedLastTime || !MathUtils.RandomChance(_teleportChance))
+        {
+            _teleportedLastTime = false;
+            _stateMachine.ChangeState(_walkingState);
+            return;
+        }
 
-        if (random == 0) _stateMachine.ChangeState(_teleportingState);
-        else _stateMachine.ChangeState(_walkingState);
+        _teleportedLastTime = true;
+        _stateMachine.ChangeState(_teleportingState);
     }
 }

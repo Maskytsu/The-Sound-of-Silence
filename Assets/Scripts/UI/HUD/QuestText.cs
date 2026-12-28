@@ -25,8 +25,9 @@ public class QuestText : MonoBehaviour
 
     public virtual IEnumerator DisplayQuest()
     {
-        yield return _group.DOFade(1.0f, _fadeDuration).SetDelay(_fadeDuration + 0.1f).WaitForCompletion();
+        yield return new WaitForSeconds(0.05f);
         RuntimeManager.PlayOneShot(FmodEvents.Instance.NewQuest);
+        yield return _group.DOFade(1.0f, _fadeDuration).SetDelay(_fadeDuration + 0.1f).WaitForCompletion();
     }
 
     public IEnumerator DestroyQuestText()

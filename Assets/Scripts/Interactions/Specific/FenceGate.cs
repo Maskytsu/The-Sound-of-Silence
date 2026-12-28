@@ -3,8 +3,10 @@ using FMODUnity;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class FenceGate : Interactable
+public class FenceGate : Interactable, ILockable
 {
+    public bool CanBeLocked => !_isOpened && !_inMotion;
+
     [Space]
     [SerializeField] private Transform _gateTransform;
     [Space]

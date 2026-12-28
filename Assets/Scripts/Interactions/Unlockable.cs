@@ -18,6 +18,7 @@ public abstract class Unlockable : MonoBehaviour
     protected string GizmoIconName => "RedInteractionIcon.png";
     private Tween _promptFadeTween;
     private CanvasGroup _promptUnlockGroup;
+    private ILockable _lockable;
 
     public InteractionHitbox UnlockableHitbox => _unlockableHitbox;
     public InteractionHitbox InteractableHitbox => _interactableHitbox;
@@ -32,10 +33,12 @@ public abstract class Unlockable : MonoBehaviour
     {
         _unlockableHitbox.OnPointed += ShowPrompt;
         _unlockableHitbox.OnUnpointed += HidePrompt;
-        _unlockableHitbox.OnInteract += SwapUnlockedState;
+        _unlockableHitbox.OnInteract += SetUnlocked;
+        _interactableHitbox.OnKeys += SetLocked;
 
         _promptUnlock.enabled = true;
         _promptUnlockGroup = _promptUnlock.GetComponent<CanvasGroup>();
+        _lockable = _interactable.GetComponent<ILockable>();
     }
 
     private void Start()
@@ -46,21 +49,26 @@ public abstract class Unlockable : MonoBehaviour
     // === Swapping state
 
     [Button]
-    private void SwapUnlockedState()
+    private void SetUnlocked()
     {
-        if (_locked)
-        {
-            SetupUnlocked();
-        }
-    }
+        if (!_locked) return;
 
-    private void SetupUnlocked()
-    {
         OnUnlockUE?.Invoke();
         _interactable.SetupOutline();
         _locked = false;
         HidePrompt();
         SetupUnlockedVisuals();
+        StartCoroutine(UpdateInteractableHitboxDelayed());
+    }
+
+    [Button]
+    private void SetLocked()
+    {
+        if (_locked || !_lockable.CanBeLocked) return;
+
+        _interactable.SetupOutline(UIColors.Instance.UnlockableOutline);
+        _locked = true;
+        SetupLockedVisuals();
         StartCoroutine(UpdateInteractableHitboxDelayed());
     }
 

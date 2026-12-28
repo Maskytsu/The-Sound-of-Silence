@@ -4,8 +4,9 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Door : Interactable
+public class Door : Interactable, ILockable
 {
+    public bool CanBeLocked => !_isOpened && !_inMotion;
     public bool IsOpened => _isOpened;
     public InteractionHitbox InteractionHitbox => _interactionHitbox;
 

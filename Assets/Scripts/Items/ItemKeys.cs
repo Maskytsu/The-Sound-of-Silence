@@ -18,6 +18,11 @@ public class ItemKeys : Item
             RuntimeManager.PlayOneShot(FmodEvents.Instance.KeysUnlock);
             _playerInteractor.PointedUnlockable.OnInteract?.Invoke();
         }
+        else if (_playerInteractor.PointedInteractable != null)
+        {
+            RuntimeManager.PlayOneShot(FmodEvents.Instance.KeysRumble);
+            _playerInteractor.PointedInteractable.OnKeys?.Invoke();
+        }
         else
         {
             RuntimeManager.PlayOneShot(FmodEvents.Instance.KeysRumble);

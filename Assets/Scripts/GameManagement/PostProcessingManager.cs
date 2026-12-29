@@ -1,0 +1,46 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+public class PostProcessingManager : SingletonMonobehaviour<PostProcessingManager>
+{
+    [SerializeField] private Volume _gameplayVolume;
+    [SerializeField] private SceneSetup _sceneSetup;
+    [SerializeField] private float _minChromaticAberration = 0.25f;
+
+    Tween _filmGrainTween;
+    Tween _chromaticTween;
+
+    private void Start()
+    {
+        if (_sceneSetup.IsDream || !GameState.Instance.TookPills) return;
+
+        _gameplayVolume.profile.TryGet(out FilmGrain filmGrain);
+        _gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration);
+        filmGrain.intensity.value = 0f;
+        chromaticAberration.intensity.value = _minChromaticAberration;
+    }
+
+    private void OnDestroy()
+    {
+        _filmGrainTween?.Kill();
+        _chromaticTween?.Kill();
+    }
+
+    public void TweenDownFilmGrain()
+    {
+        _gameplayVolume.profile.TryGet(out FilmGrain filmGrain);
+        _gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration);
+        _filmGrainTween = DOTween.To(
+            () => filmGrain.intensity.value, 
+            x => filmGrain.intensity.value = x, 
+            0f, 
+            0.5f).SetDelay(1f);
+        _chromaticTween = DOTween.To(
+            () => chromaticAberration.intensity.value,
+            x => chromaticAberration.intensity.value = x,
+            _minChromaticAberration,
+            0.5f).SetDelay(1f);
+    }
+}

@@ -17,6 +17,7 @@ public class Pills : Interactable
     {
         GameState.Instance.TookPills = true;
         RuntimeManager.PlayOneShot(FmodEvents.Instance.SwallowingPills);
+        PostProcessingManager.Instance.TweenDownFilmGrain();
         Destroy(gameObject);
     }
 }

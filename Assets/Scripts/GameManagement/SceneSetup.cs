@@ -28,5 +28,7 @@ public class SceneSetup : MonoBehaviour
     public EventReference Ambient;
     public bool IsAmbient3D;
     [Space]
+    public bool IsDream;
+    [Space]
     public List<QuestScriptable> QuestSequence;
 }

@@ -30,17 +30,20 @@ public class PostProcessingManager : SingletonMonobehaviour<PostProcessingManage
 
     public void TweenDownFilmGrain()
     {
+        var duration = 4f;
+        var delay = 1.5f;
+
         _gameplayVolume.profile.TryGet(out FilmGrain filmGrain);
         _gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration);
         _filmGrainTween = DOTween.To(
             () => filmGrain.intensity.value, 
             x => filmGrain.intensity.value = x, 
-            0f, 
-            0.5f).SetDelay(1f);
+            0f,
+            duration).SetDelay(delay);
         _chromaticTween = DOTween.To(
             () => chromaticAberration.intensity.value,
             x => chromaticAberration.intensity.value = x,
             _minChromaticAberration,
-            0.5f).SetDelay(1f);
+            duration).SetDelay(delay);
     }
 }

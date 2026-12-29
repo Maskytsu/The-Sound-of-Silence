@@ -42,6 +42,7 @@ public class PhoneManager : MonoBehaviour
         //without it the assigned events would stay between scenes and crushed
         _claireInteractableContact.ClearSubscribers();
         _policeContact.ClearSubscribers();
+        _policeInteractableContact.ClearSubscribers();
     }
 
     public void ChangePhoneSetup(PhoneSetupScriptable phoneSetup)

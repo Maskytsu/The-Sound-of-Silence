@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10a2679bb757a8744909ad50988e7f1c, type: 3}
+  m_Name: ClaireInteractable Contact NEW
+  m_EditorClassIdentifier: Assembly-CSharp::ClaireContactScriptable
+  Picture: {fileID: 2800000, guid: e3deba4c7f2148e46ae9ce31446f73eb, type: 3}
+  Name: Claire (Psych)
+  IsNew: 0
+  IsCallable: 1
+  Messages:
+  - IsPlayers: 1
+    Text: I saw a great movie today, it was called The Simple Story or something
+      like that
+  - IsPlayers: 0
+    Text: I know that one, it's really good ;)
+  - IsPlayers: 0
+    Text: Btw, it's called The Straight Story
+  - IsPlayers: 1
+    Text: Yeah, that's the one!
+  - IsPlayers: 0
+    Text: Don't forget to take your pills every night, Sharon
+  IsMessageable: 1
+  MessageToSend:
+    IsPlayers: 1
+    Text: Something is wrong... please call
+  MessageToSendIfTookPills:
+    IsPlayers: 1
+    Text: Something is wrong... please call, I took the pills too late

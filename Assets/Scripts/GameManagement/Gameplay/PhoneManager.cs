@@ -76,9 +76,9 @@ public class PhoneManager : MonoBehaviour
         }
 
         _mechanicContact.OnCheckNew += () => _gameState.MechanicChecked = true;
-        _mechanicContact.OnSendMessage += () => _gameState.MechanicMessaged = true;
+        _mechanicContact.OnSendMessage += () => _gameState.MechanicMessaged = _mechanicContact.SentMessage;
 
-        _claireInteractableContact.OnSendMessage += () => _gameState.ClaireMessaged = true;
+        _claireInteractableContact.OnSendMessage += () => _gameState.ClaireMessaged = _claireInteractableContact.SentMessage;
         _claireInteractableContact.OnCall += () => _gameState.ClaireCalled = true;
 
         _policeContact.OnCheckNew += () => _gameState.PoliceChecked = true;

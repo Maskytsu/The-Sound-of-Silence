@@ -32,7 +32,7 @@ public class ContactButton : MonoBehaviour
 
     private bool CheckIfContactWasChecked()
     {
-        GameState.Instance.CheckContactState(Contact, out bool? contactChecked, out bool? contactMessaged, out bool? contactCalled);
+        GameState.Instance.CheckContactState(Contact, out bool? contactChecked, out string contactMessaged, out bool? contactCalled);
 
         if (contactChecked != null)
         {

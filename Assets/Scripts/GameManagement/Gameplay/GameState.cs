@@ -4,9 +4,9 @@ using UnityEngine;
 public class GameState : SingletonMonobehaviour<GameState>
 {
     public bool MechanicChecked = false;
-    public bool MechanicMessaged = false;
+    public string MechanicMessaged = null;
     [Space]
-    public bool ClaireMessaged = false;
+    public string ClaireMessaged = null;
     public bool ClaireCalled = false;
     [Space]
     public bool PoliceChecked = false;
@@ -27,10 +27,10 @@ public class GameState : SingletonMonobehaviour<GameState>
     [SerializeField] private ContactScriptable _policeContact;
     [SerializeField] private ContactScriptable _policeInteractableContact;
 
-    bool CalledForHelp => PoliceCalled || (ClaireCalled && ClaireMessaged);
+    bool CalledForHelp => PoliceCalled || (ClaireCalled && ClaireMessaged != null);
     public bool HasRequirementsForGoodEnding => CalledForHelp && TookPills && ReadConcertTicket && ReadDivorcePapers && ReadNewspaper;
 
-    public void CheckContactState(ContactScriptable contact, out bool? contactChecked, out bool? contactMessaged, out bool? contactCalled)
+    public void CheckContactState(ContactScriptable contact, out bool? contactChecked, out string contactMessaged, out bool? contactCalled)
     {
         contactChecked = null;
         contactMessaged = null;
@@ -49,14 +49,14 @@ public class GameState : SingletonMonobehaviour<GameState>
         else if(contact == _policeContact || contact == _policeInteractableContact)
         {
             contactChecked = PoliceChecked;
-            contactMessaged = PoliceCalled;
+            contactCalled = PoliceCalled;
         }
     }
 
     [Button]
     private void SetupGoodEnding() 
     {
-        ClaireMessaged = true;
+        ClaireMessaged = "value";
         TookPills = true;
         ReadNewspaper = true;
     }
@@ -64,7 +64,7 @@ public class GameState : SingletonMonobehaviour<GameState>
     [Button]
     private void SetupBadEnding()
     {
-        ClaireMessaged = false;
+        ClaireMessaged = null;
         ClaireCalled = false;
         PoliceCalled = false;
         TookPills = false;

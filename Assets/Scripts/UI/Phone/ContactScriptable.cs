@@ -18,6 +18,8 @@ public class ContactScriptable : ScriptableObject
     public event Action OnCall;
     public event Action OnSendMessage;
 
+    public virtual string SentMessage => MessageToSend.Text;
+
     public void CheckNew()
     {
         Debug.Log(Name + " checked.");
@@ -54,5 +56,11 @@ public class ContactScriptable : ScriptableObject
         public bool IsPlayers;
         [TextArea(2, 4)]
         public string Text;
+
+        public Message(bool isPlayers, string text)
+        {
+            IsPlayers = isPlayers;
+            Text = text;
+        }
     }
 }

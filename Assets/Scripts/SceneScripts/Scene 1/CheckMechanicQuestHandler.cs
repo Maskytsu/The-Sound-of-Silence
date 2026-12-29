@@ -1,5 +1,4 @@
 using FMODUnity;
-using System.Collections;
 using UnityEngine;
 
 public class CheckMechanicQuestHandler : MonoBehaviour
@@ -30,7 +29,7 @@ public class CheckMechanicQuestHandler : MonoBehaviour
         if (Scene1ResetHandler.Instance.SceneWasReseted)
         {
             PhoneManager.Instance.ChangePhoneSetup(_phoneSetupWithMechanic);
-            GameState.Instance.MechanicMessaged = true;
+            GameState.Instance.MechanicMessaged = _mechanicContact.SentMessage;
             GameState.Instance.MechanicChecked = true;
             _drinkQuest.OnQuestEnd += () => StartCoroutine(QuestManager.Instance.StartQuestDelayed(_goSleepQuest));
             return;

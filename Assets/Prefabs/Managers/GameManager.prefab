@@ -337,8 +337,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MechanicChecked: 0
-  MechanicMessaged: 0
-  ClaireMessaged: 0
+  MechanicMessaged: 
+  ClaireMessaged: 
   ClaireCalled: 0
   PoliceChecked: 0
   PoliceCalled: 0
@@ -349,7 +349,7 @@ MonoBehaviour:
   ReadDivorcePapers: 0
   ReadNewspaper: 0
   _mechanicContact: {fileID: 11400000, guid: 6edaa6e27f3cf2f48a39cb10a29f0491, type: 2}
-  _claireInteractableContact: {fileID: 11400000, guid: 72cad4326537cd94ba09ac2a51b46db4,
+  _claireInteractableContact: {fileID: 11400000, guid: 94166b08c6fa3db46aed10508a03264a,
     type: 2}
   _policeContact: {fileID: 11400000, guid: b0334009ffb1796418b617059c6364c8, type: 2}
   _policeInteractableContact: {fileID: 11400000, guid: 1bfa26cb868a44d429ac705b48a05964,
@@ -393,7 +393,7 @@ MonoBehaviour:
   _gameState: {fileID: 1031812710300489613}
   _inputProvider: {fileID: 3871909748861709977}
   _mechanicContact: {fileID: 11400000, guid: 6edaa6e27f3cf2f48a39cb10a29f0491, type: 2}
-  _claireInteractableContact: {fileID: 11400000, guid: 72cad4326537cd94ba09ac2a51b46db4,
+  _claireInteractableContact: {fileID: 11400000, guid: 94166b08c6fa3db46aed10508a03264a,
     type: 2}
   _policeContact: {fileID: 11400000, guid: b0334009ffb1796418b617059c6364c8, type: 2}
   _policeInteractableContact: {fileID: 11400000, guid: 1bfa26cb868a44d429ac705b48a05964,
@@ -612,6 +612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PostProcessingManager
   _gameplayVolume: {fileID: 1699424606383660327}
   _sceneSetup: {fileID: 7375285563379057583}
+  _minChromaticAberration: 0.25
 --- !u!1001 &246362146012874070
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -731,37 +732,37 @@ PrefabInstance:
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.642
+      value: 4.364356
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.984
+      value: 2.284
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 19.499
+      value: -299.57755
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.71904916
+      value: 0.99984777
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.23190661
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.62322694
+      value: 0.01745245
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.2019304
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 805019805686396760, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
@@ -786,7 +787,7 @@ PrefabInstance:
     - target: {fileID: 6232782084136474373, guid: 6ec8dbe4407eaf041b0847bc58f18dcd,
         type: 3}
       propertyPath: far clip plane
-      value: 1000
+      value: 1500
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

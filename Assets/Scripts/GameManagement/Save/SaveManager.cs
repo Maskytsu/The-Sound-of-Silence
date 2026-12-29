@@ -9,6 +9,7 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
     [SerializeField] private Settings _settings;
 
     private List<BoolSaveData> _gameStateSaveData;
+    private List<StringSaveData> _stringGameStateSaveData;
     private List<FloatSaveData> _settingsSaveData;
     private StringSaveData _currentSceneSaveData;
 
@@ -22,9 +23,6 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
             new ("MechanicChecked", () => _gameState.MechanicChecked, value => _gameState.MechanicChecked = value),
             new ("PoliceChecked", () => _gameState.PoliceChecked, value => _gameState.PoliceChecked = value),
 
-            new ("MechanicMessaged", () => _gameState.MechanicMessaged, value => _gameState.MechanicMessaged = value),
-            new ("ClaireMessaged", () => _gameState.ClaireMessaged, value => _gameState.ClaireMessaged = value),
-
             new ("ClaireCalled", () => _gameState.ClaireCalled, value => _gameState.ClaireCalled = value),
             new ("PoliceCalled", () => _gameState.PoliceCalled, value => _gameState.PoliceCalled = value),
 
@@ -36,6 +34,12 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
             new ("ReadNewspaper", () => _gameState.ReadNewspaper, value => _gameState.ReadNewspaper = value),
 
             new ("LeapUnlocked", () => _gameState.LeapUnlocked, value => _gameState.LeapUnlocked = value),
+        };
+
+        _stringGameStateSaveData = new()
+        {
+            new ("MechanicMessaged", () => _gameState.MechanicMessaged, value => _gameState.MechanicMessaged = value),
+            new ("ClaireMessaged", () => _gameState.ClaireMessaged, value => _gameState.ClaireMessaged = value),
         };
 
         _settingsSaveData = new()
@@ -79,6 +83,10 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
         {
             saveDataElement.ClearSavedValue();
         }
+        foreach (var saveDataElement in _stringGameStateSaveData)
+        {
+            saveDataElement.ClearSavedValue();
+        }
     }
 
     //--------------------------------------
@@ -99,11 +107,19 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
         {
             saveDataElement.SaveValue();
         }
+        foreach (var saveDataElement in _stringGameStateSaveData)
+        {
+            saveDataElement.SaveValue();
+        }
     }
 
     public void LoadGameState()
     {
         foreach (var saveDataElement in _gameStateSaveData)
+        {
+            saveDataElement.LoadValue();
+        }
+        foreach (var saveDataElement in _stringGameStateSaveData)
         {
             saveDataElement.LoadValue();
         }

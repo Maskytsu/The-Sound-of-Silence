@@ -131,14 +131,14 @@ public class PhoneScreen : MonoBehaviour
             messageTextBox.Message = message;
         }
 
-        if (CurrentContact.IsMessageable && CheckIfMessageWasSent())
+        if (CurrentContact.IsMessageable && CheckIfMessageWasSent(out string sentMessage))
         {
             MessageTextBox messageTextBox = Instantiate(_messageTextBoxPrefab, _messagesLayout);
-            messageTextBox.Message = CurrentContact.MessageToSend;
+            messageTextBox.Message = new(true, sentMessage);
             _sendMessageButton.interactable = false;
             _sendMessageText.text = "...";
         }
-        else if (CurrentContact.IsMessageable && !CheckIfMessageWasSent())
+        else if (CurrentContact.IsMessageable && !CheckIfMessageWasSent(out _))
         {
             _sendMessageButton.interactable = true;
             _sendMessageText.text = CurrentContact.MessageToSend.Text;
@@ -166,17 +166,18 @@ public class PhoneScreen : MonoBehaviour
 
     private bool IsContactGlitched(ContactScriptable contact) => contact == _chrisContact && !GameState.Instance.ReadDivorcePapers;
 
-    private bool CheckIfMessageWasSent()
+    private bool CheckIfMessageWasSent(out string message)
     {
-        GameState.Instance.CheckContactState(CurrentContact, out bool? contactChecked, out bool? contactMessaged, out bool? contactCalled);
+        message = null;
+        GameState.Instance.CheckContactState(CurrentContact, out bool? contactChecked, out string contactMessaged, out bool? contactCalled);
 
-        if (contactMessaged != null)
+        if (contactMessaged != null && contactMessaged != string.Empty)
         {
-            return contactMessaged.Value;
+            message = contactMessaged;
+            return true;
         }
         else
         {
-            Debug.LogError("Contact is messageable but it's state isn't handled. Returned as if it wasn't sent");
             return false;
         }
     }

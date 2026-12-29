@@ -23,7 +23,6 @@ public class SettingsMenu : MonoBehaviour
     [Header("Brightness")]
     [SerializeField] private Slider _brightnessSlider;
     [SerializeField] private TextMeshProUGUI _brightnessTMP;
-    [SerializeField] private float _maxBrightnessValue = 2.0f;
 
     [Header("Camera Sensitivity")]
     [SerializeField] private Slider _camSensitivitySlider;

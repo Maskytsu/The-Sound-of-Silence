@@ -16,8 +16,7 @@ public class PostProcessingManager : SingletonMonobehaviour<PostProcessingManage
     {
         if (_sceneSetup.IsDream || !GameState.Instance.TookPills) return;
 
-        _gameplayVolume.profile.TryGet(out FilmGrain filmGrain);
-        _gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration);
+        if (!_gameplayVolume.profile.TryGet(out FilmGrain filmGrain) || !_gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration)) return;
         filmGrain.intensity.value = 0f;
         chromaticAberration.intensity.value = _minChromaticAberration;
     }
@@ -33,8 +32,7 @@ public class PostProcessingManager : SingletonMonobehaviour<PostProcessingManage
         var duration = 4f;
         var delay = 1.5f;
 
-        _gameplayVolume.profile.TryGet(out FilmGrain filmGrain);
-        _gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration);
+        if (!_gameplayVolume.profile.TryGet(out FilmGrain filmGrain) || !_gameplayVolume.profile.TryGet(out ChromaticAberration chromaticAberration)) return;
         _filmGrainTween = DOTween.To(
             () => filmGrain.intensity.value, 
             x => filmGrain.intensity.value = x, 

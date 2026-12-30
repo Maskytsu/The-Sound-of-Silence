@@ -34,6 +34,7 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
             new ("ReadNewspaper", () => _gameState.ReadNewspaper, value => _gameState.ReadNewspaper = value),
 
             new ("LeapUnlocked", () => _gameState.LeapUnlocked, value => _gameState.LeapUnlocked = value),
+            new ("GotHumpscaredOnAttic", () => _gameState.GotHumpscaredOnAttic, value => _gameState.GotHumpscaredOnAttic = value),
         };
 
         _stringGameStateSaveData = new()

@@ -43,6 +43,7 @@ public class FmodEvents : SingletonMonobehaviour<FmodEvents>
     [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_ClosingWindow { get; private set; }
     [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_ComingCar { get; private set; }
     [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_OpeningWindow { get; private set; }
+    [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_AtticHumpscareCrush { get; private set; }
     [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_Knocking { get; private set; }
     [field: SerializeField, Indent(2), Foldout(headerSpatialized)] public EventReference SPT_MonsterWhisper { get; private set; }
     [field: SerializeField, Indent(2), Foldout(headerSpatialized), AlwaysHearableColor] public EventReference SPT_MonsterMirror { get; private set; }

@@ -1,10 +1,7 @@
 using Cinemachine;
 using DG.Tweening;
-using FMOD.Studio;
 using FMODUnity;
-using NaughtyAttributes;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class UseToiletQuestHandler : MonoBehaviour

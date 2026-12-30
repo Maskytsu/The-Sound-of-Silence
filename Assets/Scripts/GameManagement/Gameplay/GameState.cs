@@ -20,6 +20,7 @@ public class GameState : SingletonMonobehaviour<GameState>
     [Space]
     public bool LeapUnlocked = false;
     public bool GotHumpscaredOnAttic = false;
+    public bool PutDivorcePapersOnAttic = false;
     [Space]
     public bool ReadConcertTicket = false;
     public bool ReadDivorcePapers = false;

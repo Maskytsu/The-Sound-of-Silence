@@ -21,7 +21,7 @@ public class FmodEvents : SingletonMonobehaviour<FmodEvents>
     const string header2dUI = "2D - not pasuable, always hearable (mostly UI)";
 
     [ShowNativeProperty] public string InfoGreen => "Green means that it must be always hearable in FMOD.";
-    [ShowNativeProperty] public string InfoRed => "Red means that is must be mutable even if on UI.";
+    [ShowNativeProperty] public string InfoRed => "Red means that it must be mutable even if on UI.";
 
     [field: HorizontalLine(4f)]
     [field: SerializeField, Indent(2), Foldout(headerOccluded)] public EventReference OCC_MonsterAmbient { get; private set; }
@@ -137,6 +137,7 @@ public class FmodEvents : SingletonMonobehaviour<FmodEvents>
     [field: SerializeField, Indent(2), Foldout(header2dUI)] public EventReference UIDisplayHour { get; private set; }
     [field: SerializeField, Indent(2), Foldout(header2dUI)] public EventReference UIEndingDescriptionShown { get; private set; }
     [field: SerializeField, Indent(2), Foldout(header2dUI)] public EventReference UIEndingTextShown { get; private set; }
+    [field: SerializeField, Indent(2), Foldout(header2dUI)] public EventReference UITrapdoorSound { get; private set; }
 }
 
 

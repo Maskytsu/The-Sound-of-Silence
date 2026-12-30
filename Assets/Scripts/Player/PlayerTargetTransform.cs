@@ -29,6 +29,11 @@ public class PlayerTargetTransform : MonoBehaviour
         UpdatePositionAndRotation();
     }
 
+    public void TeleportPlayerToThis()
+    {
+        PlayerObjects.Instance.PlayerMovement.SetTransformInstant(this, true);
+    }
+
     private void UpdatePositionAndRotation()
     {
         Position = transform.position;

@@ -1,8 +1,11 @@
 using NaughtyAttributes;
+using System;
 using UnityEngine;
 
 public class GameState : SingletonMonobehaviour<GameState>
 {
+    public Action OnDivorcePapersRead;
+
     public bool MechanicChecked = false;
     public string MechanicMessaged = null;
     [Space]

@@ -40,7 +40,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _dashToExhaustDuration = 0.2f;
     [SerializeField] private float _dashToRegularDuration = 0.2f;
 
-
     [Header("Sensivity Parameters")]
     [SerializeField] private float _baseMouseSensivity = 0.1f;
 
@@ -75,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
     private Coroutine _dashCoroutine;
     private Tween _dashMultiplierTween;
     private bool _isDashing = false;
+    private bool _isDashLocked = false;
     private bool _isDashAtCooldown = false;
     private Vector3 _dashDirectionVector;
 
@@ -149,6 +149,11 @@ public class PlayerMovement : MonoBehaviour
     public void SetCharacterController(bool enabled)
     {
         if (!_isDebugNoClipActive) _characterController.enabled = enabled;
+    }
+
+    public void SetDashLocked(bool isLocked)
+    {
+        _isDashLocked = isLocked;
     }
 
     #region Public rotation and movement methods
@@ -355,7 +360,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryActivateDash(InputAction.CallbackContext context)
     {
-        if (_isDashing || _isDashAtCooldown || !GameState.Instance.LeapUnlocked)
+        if (_isDashing || _isDashAtCooldown || !GameState.Instance.LeapUnlocked || _isDashLocked)
         {
             return;
         }

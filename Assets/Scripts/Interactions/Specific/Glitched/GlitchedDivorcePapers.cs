@@ -14,6 +14,7 @@ public class GlitchedDivorcePapers : GlitchedNote
         }
 
         GameState.Instance.ReadDivorcePapers = true;
+        GameState.Instance.OnDivorcePapersRead?.Invoke();
 
         if (Equipment.SpawnedItemInHand?.ItemType == ItemType.PHONE)
         {

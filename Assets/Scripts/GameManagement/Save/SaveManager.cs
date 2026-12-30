@@ -33,6 +33,7 @@ public class SaveManager : SingletonMonobehaviour<SaveManager>
             new ("ReadDivorcePapers", () => _gameState.ReadDivorcePapers, value => _gameState.ReadDivorcePapers = value),
             new ("ReadNewspaper", () => _gameState.ReadNewspaper, value => _gameState.ReadNewspaper = value),
 
+            new ("IsFewDaysLater", () => _gameState.IsFewDaysLater, value => _gameState.IsFewDaysLater = value),
             new ("LeapUnlocked", () => _gameState.LeapUnlocked, value => _gameState.LeapUnlocked = value),
             new ("GotHumpscaredOnAttic", () => _gameState.GotHumpscaredOnAttic, value => _gameState.GotHumpscaredOnAttic = value),
             new ("PutDivorcePapersOnAttic", () => _gameState.PutDivorcePapersOnAttic, value => _gameState.PutDivorcePapersOnAttic = value),

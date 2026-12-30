@@ -18,6 +18,7 @@ public class GameState : SingletonMonobehaviour<GameState>
     public bool TookPills = false;
     public bool TookKeys = false;
     [Space]
+    public bool IsFewDaysLater = false;
     public bool LeapUnlocked = false;
     public bool GotHumpscaredOnAttic = false;
     public bool PutDivorcePapersOnAttic = false;

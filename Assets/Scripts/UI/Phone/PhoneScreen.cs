@@ -149,6 +149,12 @@ public class PhoneScreen : MonoBehaviour
             _sendMessageText.text = "...";
         }
 
+        if (GameState.Instance.IsFewDaysLater && CurrentContact is MechanicContactScriptable mechanicContact)
+        {
+            MessageTextBox messageTextBox = Instantiate(_messageTextBoxPrefab, _messagesLayout);
+            messageTextBox.Message = mechanicContact.MessageAfterFewDays;
+        }
+
         if (CurrentContact.IsCallable) _callButton.interactable = true;
         else _callButton.interactable = false;
 

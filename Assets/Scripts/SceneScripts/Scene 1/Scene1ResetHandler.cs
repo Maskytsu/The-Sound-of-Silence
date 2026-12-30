@@ -18,4 +18,9 @@ public class Scene1ResetHandler : SingletonMonobehaviour<Scene1ResetHandler>
             SceneWasReseted = false;
         }
     }
+
+    private void Start()
+    {
+        GameState.Instance.IsFewDaysLater = SceneWasReseted;
+    }
 }

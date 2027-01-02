@@ -12,6 +12,7 @@ public class AtticHumpscare : MonoBehaviour
     [Header("Animation")]
     [SerializeField, Min(0.01f)] private float _fallDuration = 0.7f;
     [SerializeField] private AnimationCurve _fallCurve = new AnimationCurve(new Keyframe(0f, 0f, 0f, 0f), new Keyframe(1f, 1f, 2f, 2f));
+    [SerializeField] private DialogueSequenceScriptable _afterFallAnimation;
 
     private void Start()
     {
@@ -48,6 +49,8 @@ public class AtticHumpscare : MonoBehaviour
             yield return null;
         }
         SetSzafaPos(1f);
+
+        DialogueManager.DisplayDialogue(_afterFallAnimation, 1.25f);
     }
 
     // 0 = standing, 1 = fallen

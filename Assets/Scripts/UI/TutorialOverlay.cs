@@ -17,12 +17,14 @@ public class TutorialOverlay : MonoBehaviour
         _fadeTween = _group.DOFade(1.0f, _fadeDuration).SetDelay(_fadeDuration + 0.1f).SetUpdate(_updateIndependent);
     }
 
+    protected virtual void OnDestroy()
+    {
+        _fadeTween.Kill();
+    }
+
     public void EndTutorial()
     {
-        if (_fadeTween.IsActive())
-        {
-            _fadeTween.Kill();
-        }
+        _fadeTween.Kill();
 
         _isGettingDestroyed = true;
         _fadeTween = _group.DOFade(0.0f, _fadeDuration).SetUpdate(_updateIndependent);

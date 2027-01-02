@@ -64,10 +64,11 @@ public class PianoFeverLineUI : MonoBehaviour
         PianoFeverTapResultData tapResult = null;
         resultText.text = "X";
 
+        bool isMiss = true;
         foreach (var nodeData in _assignedNodeData)
         {
             var error = _mainUI.CurrentTime - nodeData.node.timestamp;
-            _config.GetTapResult(error, out var isMiss, out tapResult);
+            _config.GetTapResult(error, out isMiss, out tapResult);
             if (!isMiss)
             {
                 resultText.text = tapResult.Score.ToString();
@@ -75,6 +76,7 @@ public class PianoFeverLineUI : MonoBehaviour
             }
         }
 
+        if (isMiss) _mainUI.OnMiss.Invoke();
         _mainUI.UpdateTapCounts(tapResult);
         SetTextAlpha(1);
         resultText.color = new(resultText.color.r, resultText.color.g, resultText.color.b, 1);

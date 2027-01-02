@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -5,8 +6,11 @@ using UnityEngine;
 
 public class PianoFeverMainUI : MonoBehaviour
 {
+    public Action OnMiss;
+
     [SerializeField] AudioSource mainAS;
     [SerializeField] TextMeshProUGUI tapCountsText;
+    [SerializeField] TextMeshProUGUI countText;
     [SerializeField] Transform pianoLinesLayout;
     [Space]
     [SerializeField] PianoFeverLineUI pianoLinePrefab;
@@ -67,11 +71,12 @@ public class PianoFeverMainUI : MonoBehaviour
 
     IEnumerator StartMap()
     {
-        for (var i = 1; i <= 3; i++)
+        for (var i = 3; i >= 1; i--)
         {
-            tapCountsText.SetText(i.ToString());
+            countText.SetText(i.ToString());
             yield return new WaitForSeconds(1f);
         }
+        countText.gameObject.SetActive(false);
 
         mainAS.clip = _map.clip;
         mainAS.Play();

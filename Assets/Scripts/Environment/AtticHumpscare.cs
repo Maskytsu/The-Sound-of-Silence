@@ -49,8 +49,7 @@ public class AtticHumpscare : MonoBehaviour
             yield return null;
         }
         SetSzafaPos(1f);
-
-        DialogueManager.DisplayDialogue(_afterFallAnimation, 1.25f);
+        DialogueManager.DisplayDialogue(_afterFallAnimation, 1f);
     }
 
     // 0 = standing, 1 = fallen

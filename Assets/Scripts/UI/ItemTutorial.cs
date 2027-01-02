@@ -24,8 +24,9 @@ public class ItemTutorial : TutorialOverlay
         ManageDestroyingTutorial();
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         StopAllCoroutines();
     }
 

@@ -1,77 +1,86 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class PianoFeverMainUI : MonoBehaviour
 {
-    [SerializeField] PianoFeverConfig config;
-    [SerializeField] PianoFeverMap map;
-    [Space]
     [SerializeField] AudioSource mainAS;
     [SerializeField] TextMeshProUGUI tapCountsText;
     [SerializeField] Transform pianoLinesLayout;
     [Space]
     [SerializeField] PianoFeverLineUI pianoLinePrefab;
 
-    List<PianoFeverLineUI> spawnedPianoLines = new();
-    Dictionary<string, int> tapCounts = new();
+    List<PianoFeverLineUI> _spawnedPianoLines = new();
+    Dictionary<string, int> _tapCounts = new();
+    PianoFeverConfig _config;
+    PianoFeverMap _map;
 
-    public float CurrentTime => mainAS.time;
+    public float CurrentTime => mainAS.clip != null ? mainAS.time : 0;
 
-    void Start()
+    public void PlayMap(PianoFeverConfig config, PianoFeverMap map)
     {
+        _config = config;
+        _map = map;
+
         BuildTapCounts();
         SpawnPianoLines();
         PrepareNodeData();
-        PlayAudio();
+        StartCoroutine(StartMap());
     }
 
     public void UpdateTapCounts(PianoFeverTapResultData tapResult)
     {
-        tapCounts[tapResult != null ? tapResult.Name : "X"]++;
+        _tapCounts[tapResult != null ? tapResult.Name : "X"]++;
         FillTapCountsText();
     }
 
     void BuildTapCounts()
     {
-        foreach (var tapResult in config.TapResults)
+        foreach (var tapResult in _config.TapResults)
         {
-            tapCounts.Add(tapResult.Name, 0);
+            _tapCounts.Add(tapResult.Name, 0);
         }
-        tapCounts.Add("X", 0);
+        _tapCounts.Add("X", 0);
         FillTapCountsText();
     }
 
     void SpawnPianoLines()
     {
-        //for (int i = 0; i < map.pianoLinesCount; i++)
+        //for (int i = 0; i < _map.pianoLinesCount; i++)
         for (int i = 0; i < 1; i++)
         {
             var line = Instantiate(pianoLinePrefab, pianoLinesLayout);
-            line.Setup(config, map, this);
-            spawnedPianoLines.Add(line);
+            line.Setup(_config, _map, this);
+            _spawnedPianoLines.Add(line);
         }
     }
 
     void PrepareNodeData()
     {
-        foreach(var node in map.nodes)
+        foreach(var node in _map.nodes)
         {
-            PianoFeverLineUI randomLine = spawnedPianoLines[Random.Range(0, spawnedPianoLines.Count)];
+            PianoFeverLineUI randomLine = _spawnedPianoLines[Random.Range(0, _spawnedPianoLines.Count)];
             randomLine.AssignNode(node);
         }
     }
 
-    void PlayAudio()
+    IEnumerator StartMap()
     {
-        mainAS.clip = map.clip;
+        for (var i = 1; i <= 3; i++)
+        {
+            tapCountsText.SetText(i.ToString());
+            yield return new WaitForSeconds(1f);
+        }
+
+        mainAS.clip = _map.clip;
         mainAS.Play();
     }
 
     void FillTapCountsText()
     {
         string text = "";
-        foreach (var kvp in tapCounts)
+        foreach (var kvp in _tapCounts)
         {
             text += $"{kvp.Key}: {kvp.Value}\n\n";
         }
